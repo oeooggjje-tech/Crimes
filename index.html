@@ -1,0 +1,626 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الموسوعة النهائية - جرائم البعث (PRO)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #0b0f19;
+            --glass-bg: rgba(30, 41, 59, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --accent-primary: #3b82f6; 
+            --accent-success: #10b981;
+            --accent-danger: #ef4444;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-deep);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 40%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Modern Glass Effect */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .glass-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        .glass-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Flashcard Flip */
+        .perspective { perspective: 1000px; }
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flipped .card-inner { transform: rotateY(180deg); }
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            border-radius: 1.5rem;
+        }
+        .card-back { transform: rotateY(180deg); }
+
+        /* MCQ Styles */
+        .mcq-opt {
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+        .mcq-opt.selected {
+            background: rgba(59, 130, 246, 0.15);
+            border-color: #3b82f6;
+        }
+        .mcq-opt.correct {
+            background: rgba(16, 185, 129, 0.15) !important;
+            border-color: #10b981 !important;
+            color: #34d399 !important;
+        }
+        .mcq-opt.wrong {
+            background: rgba(239, 68, 68, 0.15) !important;
+            border-color: #ef4444 !important;
+            color: #f87171 !important;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+        
+        .fade-in { animation: fadeIn 0.3s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="flex flex-col items-center py-6 px-4">
+
+    <!-- Header -->
+    <header class="w-full max-w-6xl flex justify-between items-center mb-10 z-10">
+        <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-500/30">
+                <i class="fas fa-graduation-cap text-white text-xl"></i>
+            </div>
+            <div>
+                <h1 class="text-2xl font-bold text-white tracking-wide">الموسوعة النهائية</h1>
+                <p class="text-xs text-slate-400">جرائم نظام البعث (80+ معلومة)</p>
+            </div>
+        </div>
+        <div class="text-xs font-mono bg-slate-800 px-3 py-1 rounded-full text-slate-400 border border-slate-700">
+            V 3.0 PRO
+        </div>
+    </header>
+
+    <!-- Main Grid -->
+    <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 w-full max-w-6xl z-10">
+        
+        <!-- Flashcards (80+) -->
+        <button onclick="openApp('flashcards')" class="glass-btn p-6 rounded-2xl flex flex-col items-start group relative overflow-hidden text-right">
+            <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                <i class="fas fa-book text-8xl"></i>
+            </div>
+            <div class="w-10 h-10 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                <i class="fas fa-layer-group"></i>
+            </div>
+            <h2 class="text-xl font-bold text-white mb-1">فلاش كارد (80+)</h2>
+            <p class="text-slate-400 text-sm">أرشيف شامل لكل التعاريف والقوانين والأسماء.</p>
+        </button>
+
+        <!-- 60 MCQ (Exam Mode) -->
+        <button onclick="openApp('mcq')" class="glass-btn p-6 rounded-2xl flex flex-col items-start group relative overflow-hidden text-right border-l-4 border-l-purple-500">
+            <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                <i class="fas fa-pen-alt text-8xl"></i>
+            </div>
+            <div class="w-10 h-10 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                <i class="fas fa-clipboard-check"></i>
+            </div>
+            <h2 class="text-xl font-bold text-white mb-1">امتحان (60 سؤال)</h2>
+            <p class="text-slate-400 text-sm">نظام وزاري: حل الكل، ثم سلم الورقة لترى النتيجة.</p>
+        </button>
+
+        <!-- Timeline (Manual Next) -->
+        <button onclick="openApp('timeline')" class="glass-btn p-6 rounded-2xl flex flex-col items-start group relative overflow-hidden text-right">
+            <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                <i class="fas fa-history text-8xl"></i>
+            </div>
+            <div class="w-10 h-10 rounded-lg bg-teal-500/20 text-teal-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                <i class="fas fa-hourglass-half"></i>
+            </div>
+            <h2 class="text-xl font-bold text-white mb-1">التسلسل الزمني</h2>
+            <p class="text-slate-400 text-sm">رتب الأحداث التاريخية من الأقدم للأحدث.</p>
+        </button>
+
+        <!-- Dates Hunter (Manual Next) -->
+        <button onclick="openApp('hunter')" class="glass-btn p-6 rounded-2xl flex flex-col items-start group relative overflow-hidden text-right lg:col-span-1.5">
+            <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                <i class="fas fa-bullseye text-8xl"></i>
+            </div>
+            <div class="w-10 h-10 rounded-lg bg-orange-500/20 text-orange-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                <i class="fas fa-crosshairs"></i>
+            </div>
+            <h2 class="text-xl font-bold text-white mb-1">قناص التواريخ</h2>
+            <p class="text-slate-400 text-sm">اختبر حفظك للسنوات والأرقام بدقة.</p>
+        </button>
+
+        <!-- Sorter (Manual Next) -->
+        <button onclick="openApp('sorter')" class="glass-btn p-6 rounded-2xl flex flex-col items-start group relative overflow-hidden text-right lg:col-span-1.5">
+            <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                <i class="fas fa-balance-scale text-8xl"></i>
+            </div>
+            <div class="w-10 h-10 rounded-lg bg-pink-500/20 text-pink-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                <i class="fas fa-filter"></i>
+            </div>
+            <h2 class="text-xl font-bold text-white mb-1">الميزان الجنائي</h2>
+            <p class="text-slate-400 text-sm">صنف الجرائم والانتهاكات حسب نوعها.</p>
+        </button>
+
+    </main>
+
+    <!-- Modal Overlay -->
+    <div id="app-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden flex flex-col">
+        <!-- Modal Header -->
+        <div class="px-6 py-4 border-b border-slate-800 bg-slate-900 flex justify-between items-center shrink-0">
+            <h2 id="modal-title" class="text-xl font-bold text-white flex items-center gap-3"></h2>
+            <button onclick="closeApp()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:bg-red-900/50 hover:text-red-500 transition-colors flex items-center justify-center">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <!-- Modal Content -->
+        <div id="modal-content" class="flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar relative"></div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- DATA BANK (80+ UNIQUE ITEMS) ---
+        // Extracted meticulously from the PDF
+        const dataBank = [
+            // Definitions & Concepts (1-10)
+            {q: "الجريمة لغةً؟", a: "الذنب، والكاسب، والتعدي، واجترم تعني ادعى ذنباً لم يفعله."},
+            {q: "الجريمة في علم الاجتماع؟", a: "أفعال تتعارض مع المصلحة العامة ومعايير المجتمع."},
+            {q: "الجريمة في علم النفس؟", a: "سلوك معادٍ ناتج عن صراعات نفسية ومكبوتات لاشعورية."},
+            {q: "الجريمة في علم القانون؟", a: "كل فعل أو ترك يعاقب عليه القانون ولا يبرره استعمال حق."},
+            {q: "الجريمة في الشريعة؟", a: "مخالفة أوامر الله (عز وجل) وعصيان ما أمر به، وهي مخالفة للفطرة."},
+            {q: "علم جغرافية الجريمة؟", a: "يدرس الأنماط المكانية والزمانية للجريمة والعوامل المؤثرة فيها."},
+            {q: "الجرائم الدولية؟", a: "الأشد خطورة (إبادة، حرب، ضد الإنسانية) تهدد السلم والأمن الدولي."},
+            {q: "الجرائم السياسية؟", a: "اعتداء على رجال الدولة أو قادة الفكر لأسباب ورؤى سياسية."},
+            {q: "الجرائم الاجتماعية؟", a: "أفعال تعارض قيم المجتمع كالمخدرات والسرقة."},
+            {q: "جرائم السلطة؟", a: "فساد وسوء استخدام المنصب من أفراد في الحكومة."},
+            
+            // Types & Laws (11-25)
+            {q: "الجرائم النفسية؟", a: "سلوكيات تؤذي الضحية عاطفياً مثل التهديدات."},
+            {q: "جرائم حرية الدين والمعتقد؟", a: "ازدراء الأديان، هدم دور العبادة، اضطهاد العلماء."},
+            {q: "جريمة مصادرة الأموال؟", a: "انتزاع الممتلكات بالقوة دون وجه حق."},
+            {q: "جريمة التهجير القسري؟", a: "إجبار الأفراد على مغادرة منازلهم (من أبشع الانتهاكات)."},
+            {q: "الجرائم البيئية؟", a: "الإضرار بالعناصر البيئية (قطع أشجار، تجفيف، تلويث)."},
+            {q: "انتهاكات حقوق الإنسان؟", a: "اعتداء حكومي على الكرامة والحقوق الأساسية."},
+            {q: "رقم قانون المحكمة الجنائية العراقية؟", a: "رقم (10) لسنة 2005."},
+            {q: "فترة ولاية المحكمة الجنائية؟", a: "من 17/7/1968 ولغاية 1/5/2003."},
+            {q: "المادة (ز) من قانون 1958؟", a: "تخص هدر الثروة الوطنية وتبديدها."},
+            {q: "المادة الأولى من قانون 7 لسنة 1958؟", a: "تخص التهديد بالحرب ضد دولة عربية."},
+            {q: "تعريف الإبادة الجماعية؟", a: "قصد إهلاك جماعة (قومية/دينية/عرقية) كلياً أو جزئياً."},
+            {q: "أفعال الإبادة تشمل؟", a: "القتل، الضرر الجسدي، منع الإنجاب، نقل الأطفال عنوة."},
+            {q: "الجرائم ضد الإنسانية؟", a: "هجوم واسع النطاق أو منهجي ضد مدنيين."},
+            {q: "أمثلة الجرائم ضد الإنسانية؟", a: "القتل العمد، الاسترقاق، الإبعاد القسري، التعذيب، الاغتصاب."},
+            {q: "جرائم الحرب؟", a: "خروقات لاتفاقيات جنيف المؤرخة في 12 آب 1949."},
+
+            // Major Events & Crimes (26-45)
+            {q: "تاريخ هروب رأس النظام؟", a: "9/4/2003 (الفترة انتهت رسمياً في 1/5)."},
+            {q: "سنة مجزرة الدجيل؟", a: "1982 م."},
+            {q: "عدد معدومي الدجيل؟", a: "148 شخصاً."},
+            {q: "مساحة الأراضي المجرفة في الدجيل؟", a: "250,000 دونم."},
+            {q: "سنة قصف حلبجة؟", a: "1988 م."},
+            {q: "الغازات المستخدمة في حلبجة؟", a: "غاز الخردل وغاز السارين."},
+            {q: "عدد ضحايا حلبجة؟", a: "أكثر من 5000 شهيد."},
+            {q: "منفذ جريمة حلبجة؟", a: "علي حسن المجيد."},
+            {q: "تاريخ عمليات الأنفال (البداية والنهاية)؟", a: "22 شباط 1988 إلى 6 أيلول 1988."},
+            {q: "سنة إعدام التجار؟", a: "1992 م."},
+            {q: "سنة الانتفاضة الشعبانية؟", a: "آذار 1991 م."},
+            {q: "سبب أحداث صلاة الجمعة 1999؟", a: "اغتيال السيد محمد محمد صادق الصدر ونجليه."},
+            {q: "الجرائم ضد الكرد الفيليين؟", a: "تهجير قسري، إسقاط الجنسية، مصادرة الأموال."},
+            {q: "تاريخ مصادرة أموال 50 تاجر؟", a: "عام 1969 في بغداد والبصرة."},
+            {q: "أسماء تجار صودرت أموالهم (1969)؟", a: "عبد المحسن جار الله، محمد جيتا، زكي زيتو، سامي توماس."},
+            {q: "شركة 'سامكو'؟", a: "شركة وهمية لسرقة مدخرات المواطنين."},
+            {q: "تاريخ انتفاضة صفر؟", a: "1397 هـ / 1977 م (الأربعينية)."},
+            {q: "راتب المعلم زمن الحصار؟", a: "3000 دينار (أقل من دولار واحد)."},
+            {q: "عصابات الرعب المفتعلة؟", a: "أبو طبر، والكف الأسود."},
+            {q: "عام إغلاق كلية الفقه؟", a: "1991 في جامعة الكوفة."},
+
+            // Social, Religious & Violations (46-65)
+            {q: "منظمات عسكرة المجتمع؟", a: "الجيش الشعبي، الفتوة، جيش القدس، فدائيو صدام، أشبال صدام."},
+            {q: "المرجع الذي ضيق عليه واعتقل أبناؤه؟", a: "السيد محسن الحكيم."},
+            {q: "المرجع الذي أعدم عام 1980؟", a: "السيد محمد باقر الصدر."},
+            {q: "عالم الدين السني الذي أعدم؟", a: "الشيخ عبد العزيز البدري وأخوه عبد الرؤوف."},
+            {q: "الكنيسة التي دمرت (الاسم)؟", a: "كنيسة مار يوسف."},
+            {q: "موقع الكنيسة المدمرة؟", a: "منطقة العمادية."},
+            {q: "الخطيب الحسيني الذي اغتيل؟", a: "الشيخ عبد الزهراء الكعبي."},
+            {q: "سياسة 'كل عراقي بعثي' تعني؟", a: "الإكراه على الولاء وإن لم ينتم للحزب."},
+            {q: "انتهاك حق الحياة للأجنة؟", a: "قتل النساء الحوامل."},
+            {q: "انتهاك حق المواطنة؟", a: "إسقاط الجنسية عن الفيليين."},
+            {q: "جريمة الدفن؟", a: "منع العزاء وأخذ ثمن الإطلاقات النارية."},
+            {q: "مساحة الزنزانة في سجون البعث؟", a: "4 أمتار مربعة لـ 30 سجيناً."},
+            {q: "أشكال التعذيب القاسية؟", a: "إذابة الأجساد بالتيزاب، تفخيخ المتهمين."},
+            {q: "تسييس القضاء؟", a: "تسميات مثل (قضاء الحزب) و (محكمة الثورة)."},
+            {q: "محاربة الشعائر؟", a: "منع المشي، منع المجالس، منع المواكب."},
+            {q: "استهداف المكون التركماني؟", a: "إعدام القيادات السياسية والشباب."},
+            {q: "استهداف المكون الشبكي؟", a: "تهديم القرى والتهجير للوسط والجنوب."},
+            {q: "آلية الإفقار العلمي؟", a: "إفراغ الحوزة والجامعات، منع الكتب الفكرية."},
+            {q: "انتهاك الخصوصية؟", a: "زرع الوكلاء والجواسيس والتفتيش الليلي."},
+            {q: "جريمة 'الفرهود'؟", a: "نهب ممتلكات المعارضين للنظام."},
+
+            // Additional Detailed Facts (66-85)
+            {q: "هدف محاربة الشعائر الحسينية؟", a: "إنهاء صلة المجتمع بالعقيدة وبث الرعب."},
+            {q: "نتائج انتفاضة صفر؟", a: "كشف حقيقة النظام، كسر حاجز الخوف، استياء الجيش."},
+            {q: "المستوى التشريعي لحقوق الإنسان؟", a: "يوجب تجريم المساس بالحقوق كالحق في الحياة."},
+            {q: "المستوى التنفيذي؟", a: "ضمان تنفيذ السياسات باحترام المبادئ."},
+            {q: "المستوى القضائي؟", a: "حماية المجتمع من سطوة الدولة."},
+            {q: "مبدأ عدم رجعية القانون؟", a: "لا يطبق القانون بأثر رجعي إلا إذا كان أصلح للمتهم."},
+            {q: "التمييز ضد الأقليات؟", a: "استهداف المسيحيين والتركمان والشبك والكرد."},
+            {q: "تجريم المطالبة بالحقوق؟", a: "اعتبار أي مطالبة بالحقوق جريمة ضد الحزب."},
+            {q: "الإخفاء القسري؟", a: "منع معرفة مصير المعتقلين."},
+            {q: "الحرمان من الخدمات الطبية؟", a: "إهمال النساء والشيوخ في السجون صحياً."},
+            {q: "الاغتيالات السياسية؟", a: "تصفية الرموز الوطنية والدينية."},
+            {q: "الابتزاز المالي؟", a: "فرض الإتاوات على التجار والمواطنين."},
+            {q: "تهديم الدور السكنية؟", a: "عقوبة جماعية لعوائل المعارضين."},
+            {q: "إكراه الاحتفالات؟", a: "إجبار الناس على الاحتفال بميلاد الرئيس وتأسيس الحزب."},
+            {q: "تجويع الشعب؟", a: "تقليل الرواتب وحصار اقتصادي مفتعل."},
+            {q: "تخريب البيئة في الجنوب؟", a: "تجفيف الأهوار وتغيير مسار الأنهار."},
+            {q: "انتهاك حرمة البيوت؟", a: "الاقتحام بدون مذكرة قضائية ليلاً."},
+            {q: "عقوبة قطع الأيادي؟", a: "طبقت على التجار والمتهمين بالسرقة."},
+            {q: "منع السفر؟", a: "تقييد حرية التنقل للكفاءات والعلماء."},
+            {q: "توجيه التربية؟", a: "تمجيد شخص القائد في المناهج الدراسية."}
+        ];
+
+        // --- GLOBAL STATE ---
+        let currentApp = null;
+        let mcqSelections = {}; // Store MCQ answers
+
+        // --- OPEN/CLOSE APPS ---
+        function openApp(id) {
+            const modal = document.getElementById('app-modal');
+            const content = document.getElementById('modal-content');
+            const title = document.getElementById('modal-title');
+            
+            modal.classList.remove('hidden');
+            content.innerHTML = ''; 
+
+            if (id === 'flashcards') {
+                title.innerHTML = '<i class="fas fa-layer-group text-blue-400"></i> فلاش كارد (80+)';
+                initFlashcards(content);
+            } else if (id === 'mcq') {
+                title.innerHTML = '<i class="fas fa-clipboard-check text-purple-400"></i> امتحان شامل';
+                initMCQ(content);
+            } else if (id === 'timeline') {
+                title.innerHTML = '<i class="fas fa-history text-teal-400"></i> التسلسل الزمني';
+                initGame(content, 'timeline');
+            } else if (id === 'hunter') {
+                title.innerHTML = '<i class="fas fa-crosshairs text-orange-400"></i> قناص التواريخ';
+                initGame(content, 'hunter');
+            } else if (id === 'sorter') {
+                title.innerHTML = '<i class="fas fa-filter text-pink-400"></i> الميزان الجنائي';
+                initGame(content, 'sorter');
+            }
+        }
+
+        function closeApp() {
+            document.getElementById('app-modal').classList.add('hidden');
+        }
+
+        // --- 1. FLASHCARDS LOGIC (80+) ---
+        function initFlashcards(container) {
+            let idx = 0;
+            const render = () => {
+                const item = dataBank[idx];
+                container.innerHTML = `
+                    <div class="flex flex-col items-center justify-center h-full max-w-2xl mx-auto">
+                        <div class="perspective w-full h-80 cursor-pointer group mb-6" onclick="this.classList.toggle('flipped')">
+                            <div class="card-inner w-full h-full relative">
+                                <div class="card-front glass-panel border-t-4 border-blue-500 p-8 shadow-2xl">
+                                    <span class="text-blue-500/20 text-6xl mb-4"><i class="fas fa-question-circle"></i></span>
+                                    <h3 class="text-2xl font-bold leading-relaxed">${item.q}</h3>
+                                    <span class="absolute bottom-4 text-xs text-blue-400/60 animate-pulse">اضغط للقلب</span>
+                                </div>
+                                <div class="card-back bg-slate-800 border-t-4 border-green-500 p-8 shadow-2xl">
+                                    <span class="text-green-500/20 text-6xl mb-4"><i class="fas fa-lightbulb"></i></span>
+                                    <p class="text-xl font-bold leading-relaxed text-green-100">${item.a}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 w-full">
+                            <button onclick="changeFC(-1)" class="flex-1 py-4 bg-slate-700 hover:bg-slate-600 rounded-xl font-bold text-white transition-all">السابق</button>
+                            <span class="font-mono text-slate-500">${idx + 1} / ${dataBank.length}</span>
+                            <button onclick="changeFC(1)" class="flex-1 py-4 bg-blue-600 hover:bg-blue-500 rounded-xl font-bold text-white transition-all shadow-lg">التالي</button>
+                        </div>
+                    </div>
+                `;
+            };
+            window.changeFC = (dir) => {
+                idx = (idx + dir + dataBank.length) % dataBank.length;
+                render();
+            }
+            render();
+        }
+
+        // --- 2. MCQ LOGIC (Exam Mode - Submit at end) ---
+        function initMCQ(container) {
+            // Generate 60 Questions
+            const questions = [...dataBank].sort(() => 0.5 - Math.random()).slice(0, 60).map((item, i) => {
+                const wrong = dataBank.filter(x => x.a !== item.a).sort(() => 0.5 - Math.random()).slice(0, 3).map(x => x.a);
+                const opts = [...wrong, item.a].sort(() => 0.5 - Math.random());
+                return { id: i, q: item.q, a: item.a, opts: opts };
+            });
+
+            mcqSelections = {}; // Reset
+
+            const renderList = (showResult = false) => {
+                let html = `<div class="max-w-3xl mx-auto pb-20 space-y-4">`;
+                
+                if (showResult) {
+                    let score = 0;
+                    questions.forEach(q => { if(mcqSelections[q.id] === q.a) score++; });
+                    const pct = Math.round((score/60)*100);
+                    let color = pct >= 80 ? 'text-green-400' : (pct >= 50 ? 'text-yellow-400' : 'text-red-400');
+                    html += `
+                        <div class="glass-panel p-6 rounded-2xl text-center mb-6 border border-slate-600">
+                            <h2 class="text-2xl font-bold text-white">النتيجة النهائية</h2>
+                            <div class="text-5xl font-black ${color} my-2">${score} / 60</div>
+                            <button onclick="openApp('mcq')" class="px-6 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg text-white text-sm font-bold">إعادة الامتحان</button>
+                        </div>
+                    `;
+                } else {
+                    html += `<div class="p-4 bg-blue-900/20 border border-blue-500/30 rounded-xl text-center text-blue-200 text-sm mb-4">أجب عن الأسئلة ثم اضغط "تسليم الإجابة" في الأسفل</div>`;
+                }
+
+                questions.forEach((q, idx) => {
+                    html += `
+                        <div class="glass-panel p-6 rounded-xl border-r-4 ${showResult ? (mcqSelections[q.id]===q.a ? 'border-green-500' : 'border-red-500') : 'border-purple-500'}">
+                            <div class="flex justify-between mb-4">
+                                <span class="text-xs font-mono text-slate-500">سؤال ${idx+1}</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-4">${q.q}</h3>
+                            <div class="grid gap-2">
+                                ${q.opts.map(opt => {
+                                    let cls = "mcq-opt p-3 rounded-lg border border-slate-700 bg-slate-800/50 cursor-pointer hover:bg-slate-800";
+                                    if (!showResult) {
+                                        if (mcqSelections[q.id] === opt) cls += " selected";
+                                        return `<div onclick="selectMCQ(${q.id}, '${opt}')" class="${cls}">${opt}</div>`;
+                                    } else {
+                                        if (opt === q.a) cls += " correct";
+                                        else if (mcqSelections[q.id] === opt) cls += " wrong";
+                                        return `<div class="${cls}">${opt}</div>`;
+                                    }
+                                }).join('')}
+                            </div>
+                        </div>
+                    `;
+                });
+
+                if (!showResult) {
+                    html += `
+                        <div class="fixed bottom-0 left-0 w-full p-4 bg-slate-900/90 border-t border-slate-800 flex justify-center z-20">
+                            <button onclick="submitMCQ()" class="w-full max-w-md py-3 bg-green-600 hover:bg-green-500 text-white font-bold rounded-xl shadow-lg transition-transform hover:scale-[1.02]">تسليم الإجابة 📝</button>
+                        </div>
+                    `;
+                }
+                html += `</div>`;
+                container.innerHTML = html;
+            };
+
+            window.selectMCQ = (id, ans) => {
+                mcqSelections[id] = ans;
+                // Quick UI update hack to avoid full rerender scroll jump
+                const cards = container.querySelectorAll('.glass-panel'); 
+                // Index shift due to header
+                const cardIndex = document.querySelector('.text-blue-200') ? id + 1 : id + 1; 
+                const card = container.children[0].children[cardIndex]; 
+                
+                // Re-render is safer for cleaner code in this context
+                // To prevent scroll jump, we can save scroll position, but for simplicity:
+                renderList(false);
+            }
+
+            window.submitMCQ = () => {
+                if(Object.keys(mcqSelections).length < 60 && !confirm("لم تجب على كل الأسئلة. تسليم؟")) return;
+                container.scrollTop = 0;
+                renderList(true);
+            }
+
+            renderList(false);
+        }
+
+        // --- 3. GAMES LOGIC (Manual Next) ---
+        function initGame(container, type) {
+            let data = [];
+            let currentItem = null;
+            let options = [];
+            let isAnswered = false;
+
+            // Setup Data based on type
+            if (type === 'hunter') {
+                data = [
+                    {q: "1968", a: "وصول البعث للسلطة"}, {q: "1982", a: "مجزرة الدجيل"},
+                    {q: "148", a: "شهداء الدجيل"}, {q: "5000", a: "شهداء حلبجة"},
+                    {q: "1988", a: "حلبجة والأنفال"}, {q: "1991", a: "الانتفاضة الشعبانية"},
+                    {q: "1992", a: "إعدام التجار"}, {q: "1999", a: "اغتيال الصدر الثاني"},
+                    {q: "1977", a: "انتفاضة صفر"}, {q: "3000", a: "راتب المعلم بالحصار"},
+                    {q: "2005", a: "تأسيس المحكمة"}, {q: "مار يوسف", a: "كنيسة مدمرة"}
+                ];
+            } else if (type === 'sorter') {
+                data = [
+                    {q: "نقل أطفال عنوة", a: "إبادة جماعية"}, {q: "منع الإنجاب", a: "إبادة جماعية"},
+                    {q: "إبعاد السكان", a: "جرائم ضد الإنسانية"}, {q: "الاسترقاق", a: "جرائم ضد الإنسانية"},
+                    {q: "أخذ رهائن", a: "جرائم حرب"}, {q: "أبو طبر", a: "جرائم نفسية"},
+                    {q: "شركة سامكو", a: "جرائم نفسية"}, {q: "منع زيارة الحسين", a: "جرائم دينية"},
+                    {q: "إسقاط الجنسية", a: "انتهاك مواطنة"}, {q: "تجفيف الأهوار", a: "جرائم بيئية"}
+                ];
+            } else if (type === 'timeline') {
+                // Timeline uses slightly different logic, handled below
+                initTimeline(container);
+                return;
+            }
+
+            const nextRound = () => {
+                isAnswered = false;
+                currentItem = data[Math.floor(Math.random() * data.length)];
+                
+                // Generate Options
+                const allAnswers = [...new Set(data.map(d => d.a))]; // Unique answers
+                const wrong = allAnswers.filter(a => a !== currentItem.a).sort(() => 0.5 - Math.random()).slice(0, 3);
+                options = [...wrong, currentItem.a].sort(() => 0.5 - Math.random());
+
+                render();
+            };
+
+            const render = () => {
+                container.innerHTML = `
+                    <div class="flex flex-col items-center justify-center h-full max-w-xl mx-auto text-center">
+                        <div class="p-8 bg-slate-800 rounded-3xl border border-slate-700 shadow-2xl mb-8 w-full relative overflow-hidden">
+                            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-500 to-purple-500"></div>
+                            <h3 class="text-4xl font-black text-white">${currentItem.q}</h3>
+                            <p class="text-slate-400 text-sm mt-2">${type === 'hunter' ? 'ماذا يمثل هذا الرقم/التاريخ؟' : 'صنف هذه الجريمة'}</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full mb-6">
+                            ${options.map(opt => `
+                                <button onclick="checkGame(this, '${opt}')" class="game-btn p-4 bg-slate-800/50 hover:bg-slate-700 border border-slate-600 rounded-xl font-bold text-slate-200 transition-all">
+                                    ${opt}
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        <div id="feedback-area" class="h-16 w-full flex items-center justify-center"></div>
+                    </div>
+                `;
+            };
+
+            window.checkGame = (btn, ans) => {
+                if (isAnswered) return;
+                isAnswered = true;
+                const feedback = document.getElementById('feedback-area');
+                const allBtns = container.querySelectorAll('.game-btn');
+                
+                // Show Correct/Wrong
+                if (ans === currentItem.a) {
+                    btn.classList.add('!bg-green-500/20', '!border-green-500', '!text-green-400');
+                    feedback.innerHTML = `
+                        <button onclick="window.nextGameRound()" class="px-8 py-3 bg-green-600 hover:bg-green-500 text-white font-bold rounded-full shadow-lg animate-bounce">
+                            إجابة صحيحة! التالي <i class="fas fa-arrow-left mr-2"></i>
+                        </button>`;
+                } else {
+                    btn.classList.add('!bg-red-500/20', '!border-red-500', '!text-red-400');
+                    // Highlight correct
+                    allBtns.forEach(b => {
+                        if(b.innerText === currentItem.a) b.classList.add('!bg-green-500/20', '!border-green-500');
+                    });
+                    feedback.innerHTML = `
+                        <button onclick="window.nextGameRound()" class="px-8 py-3 bg-slate-600 hover:bg-slate-500 text-white font-bold rounded-full shadow-lg">
+                            خطأ! السؤال التالي <i class="fas fa-arrow-left mr-2"></i>
+                        </button>`;
+                }
+            };
+
+            window.nextGameRound = nextRound;
+            nextRound();
+        }
+
+        // --- 4. TIMELINE LOGIC (Manual Next) ---
+        function initTimeline(container) {
+            const events = [
+                { y: 1958, t: "قانون معاقبة المتآمرين" }, { y: 1968, t: "وصول البعث" },
+                { y: 1980, t: "إعدام الصدر الأول" }, { y: 1982, t: "مجزرة الدجيل" },
+                { y: 1988, t: "حلبجة والأنفال" }, { y: 1991, t: "الانتفاضة الشعبانية" },
+                { y: 1992, t: "إعدام التجار" }, { y: 2003, t: "سقوط النظام" }
+            ];
+
+            let currentSet = [];
+            let correctIndex = 0;
+            let finished = false;
+
+            const startRound = () => {
+                finished = false;
+                correctIndex = 0;
+                // Pick 3 random sorted events
+                const shuffled = [...events].sort(() => 0.5 - Math.random()).slice(0, 3);
+                currentSet = [...shuffled].sort((a, b) => a.y - b.y);
+                
+                // Display shuffled for user to pick
+                const displaySet = [...currentSet].sort(() => 0.5 - Math.random());
+
+                container.innerHTML = `
+                    <div class="flex flex-col items-center justify-center h-full max-w-xl mx-auto">
+                        <h3 class="text-xl font-bold text-white mb-6">رتب الأحداث من <span class="text-teal-400">الأقدم</span> إلى <span class="text-teal-400">الأحدث</span></h3>
+                        
+                        <div class="grid gap-3 w-full mb-6">
+                            ${displaySet.map(ev => `
+                                <button onclick="checkTime(this, ${ev.y})" class="time-btn w-full p-4 bg-slate-800 border border-slate-700 rounded-xl text-right font-bold hover:bg-slate-750 transition-all flex justify-between">
+                                    <span>${ev.t}</span>
+                                    <span class="opacity-0 font-mono text-teal-400">${ev.y}</span>
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        <div id="tl-feedback" class="h-16 flex items-center justify-center"></div>
+                    </div>
+                `;
+            };
+
+            window.checkTime = (btn, year) => {
+                if (finished || btn.disabled) return;
+                
+                if (year === currentSet[correctIndex].y) {
+                    btn.classList.add('!bg-green-500/10', '!border-green-500', '!text-green-400');
+                    btn.querySelector('span:last-child').classList.remove('opacity-0');
+                    btn.disabled = true;
+                    correctIndex++;
+
+                    if (correctIndex === currentSet.length) {
+                        finished = true;
+                        document.getElementById('tl-feedback').innerHTML = `
+                            <button onclick="window.startTimeRound()" class="px-6 py-2 bg-teal-600 hover:bg-teal-500 text-white font-bold rounded-lg shadow-lg animate-pulse">
+                                أحسنت! جولة جديدة
+                            </button>
+                        `;
+                    }
+                } else {
+                    btn.classList.add('animate-pulse', '!border-red-500');
+                    setTimeout(() => btn.classList.remove('animate-pulse', '!border-red-500'), 500);
+                }
+            };
+            
+            window.startTimeRound = startRound;
+            startRound();
+        }
+
+    </script>
+</body>
+</html>
